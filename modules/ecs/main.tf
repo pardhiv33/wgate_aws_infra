@@ -112,6 +112,14 @@ resource "aws_ecs_service" "acs" {
     container_port   = 9000
   }
 }
+logConfiguration = {
+  logDriver = "awslogs"
+  options = {
+    awslogs-group         = "/ecs/acs"
+    awslogs-region        = "ap-south-1"
+    awslogs-stream-prefix = "ecs"
+  }
+}
 
 # BENGINE SERVICE
 resource "aws_ecs_service" "bengine" {
@@ -134,6 +142,14 @@ resource "aws_ecs_service" "bengine" {
     container_port   = 8888
   }
 }
+logConfiguration = {
+  logDriver = "awslogs"
+  options = {
+    awslogs-group         = "/ecs/acs"
+    awslogs-region        = "ap-south-1"
+    awslogs-stream-prefix = "ecs"
+  }
+}
 
 # RISK SERVICE
 resource "aws_ecs_service" "risk" {
@@ -154,5 +170,13 @@ resource "aws_ecs_service" "risk" {
     target_group_arn = var.risk_tg
     container_name   = "risk"
     container_port   = 8080
+  }
+}
+logConfiguration = {
+  logDriver = "awslogs"
+  options = {
+    awslogs-group         = "/ecs/acs"
+    awslogs-region        = "ap-south-1"
+    awslogs-stream-prefix = "ecs"
   }
 }

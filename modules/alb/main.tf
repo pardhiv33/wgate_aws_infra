@@ -34,3 +34,7 @@ resource "aws_lb_listener" "http" {
     target_group_arn = aws_lb_target_group.acs.arn
   }
 }
+resource "aws_wafv2_web_acl_association" "alb" {
+  resource_arn = aws_lb.alb.arn
+  web_acl_arn  = var.waf_arn
+}

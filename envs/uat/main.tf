@@ -25,8 +25,9 @@ module "alb" {
   vpc_id = module.vpc.vpc_id
   public_subnets = module.vpc.public_subnets
   alb_sg = module.security.alb_sg
-}
 
+  waf_arn = module.waf.web_acl_arn
+}
 module "iam" {
   source = "../../modules/iam"
 }
@@ -54,4 +55,11 @@ module "rds" {
 
 module "redis" {
   source = "../../modules/redis"
+}
+module "waf" {
+  source = "../../modules/waf"
+}
+
+module "logging" {
+  source = "../../modules/logging"
 }
